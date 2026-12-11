@@ -1,4 +1,4 @@
-# Pencatatan Conorch — Deploy Otomatis EC2 → Minikube → HTTPS
+# Pencatatan Conorch — Deploy Otomatis EC2 → Minikube → HTTPS.
 
 Alur: **buat EC2 → User Data jalan otomatis → cluster minikube hidup → aplikasi ter-deploy →
 sertifikat HTTPS (Let's Encrypt) otomatis terbit.** Tidak ada perintah yang perlu kamu ketik
