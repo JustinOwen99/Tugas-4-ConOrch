@@ -38,7 +38,7 @@ minikube start \
   --driver=docker \
   --force \
   --cpus=2 \
-  --memory=4000mb \
+  --memory=3072mb \
   --ports=80:80,443:443
 
 kubectl wait --for=condition=Ready nodes --all --timeout=300s
