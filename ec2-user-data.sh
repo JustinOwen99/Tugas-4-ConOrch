@@ -8,10 +8,10 @@ set -euxo pipefail
 exec > >(tee -a /var/log/user-data.log) 2>&1
 
 # ====================== ISI 4 VARIABEL INI SEBELUM DIPAKAI ======================
-DOCKERHUB_IMAGE="namauser-dockerhub/pencatatan-conorch:latest"   # image yang sudah di-push ke Docker Hub
-GITHUB_REPO_URL="https://github.com/namauser-github/pencatatan-conorch-k8s.git"  # repo berisi folder k8s/
-DOMAIN="app.domainkamu.com"          # subdomain yang A record-nya sudah diarahkan ke Elastic IP EC2 ini
-EMAIL="email-kamu@example.com"       # email untuk registrasi akun Let's Encrypt
+DOCKERHUB_IMAGE="justinowen/pencatatan-conorch:latest"   # image yang sudah di-push ke Docker Hub
+GITHUB_REPO_URL="https://github.com/JustinOwen99/Tugas-4-ConOrch.git"  # repo berisi folder k8s/
+DOMAIN="tugas4conorch.zapto.org"          # subdomain yang A record-nya sudah diarahkan ke Elastic IP EC2 ini
+EMAIL="71241129@students.ukdw.ac.id"       # email untuk registrasi akun Let's Encrypt
 # ==================================================================================
 
 export DEBIAN_FRONTEND=noninteractive
