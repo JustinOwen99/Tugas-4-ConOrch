@@ -52,6 +52,19 @@ kubectl -n ingress-nginx patch deployment ingress-nginx-controller --type=json -
   {"op":"add","path":"/spec/template/spec/hostNetwork","value":true},
   {"op":"replace","path":"/spec/template/spec/dnsPolicy","value":"ClusterFirstWithHostNet"}
 ]'
+
+# Pindahkan port admission-webhook dari 8443 -> 8444.
+# WAJIB: begitu hostNetwork aktif, port 8443 bentrok dengan API server minikube
+# sendiri (yang juga memakai hostNetwork di port 8443), sehingga pod ingress-nginx
+# akan selamanya "Pending" (FailedScheduling: didn't have free ports) tanpa patch ini.
+kubectl -n ingress-nginx patch deployment ingress-nginx-controller --type=json -p='[
+  {"op":"replace","path":"/spec/template/spec/containers/0/args/7","value":"--validating-webhook=:8444"},
+  {"op":"replace","path":"/spec/template/spec/containers/0/ports/2/containerPort","value":8444}
+]'
+kubectl -n ingress-nginx patch service ingress-nginx-controller-admission --type=json -p='[
+  {"op":"replace","path":"/spec/ports/0/targetPort","value":8444}
+]'
+
 kubectl -n ingress-nginx rollout status deploy/ingress-nginx-controller --timeout=180s
 
 ### 6) Ambil manifest YAML dari GitHub
